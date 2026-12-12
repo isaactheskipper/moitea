@@ -1,0 +1,127 @@
+.achievements {
+  background: var(--orange);
+  color: var(--charcoal);
+}
+
+.achievements__header {
+  display: grid;
+  align-items: end;
+  gap: clamp(3rem, 8vw, 10rem);
+  grid-template-columns: 1.15fr 0.85fr;
+}
+
+.achievements__header .section-kicker {
+  margin-bottom: 1.5rem;
+}
+
+.achievements__header .editorial-title em {
+  color: var(--tea);
+}
+
+.achievements__intro .lead {
+  margin-bottom: 1rem;
+  color: var(--tea);
+  font-weight: 700;
+}
+
+.achievements__intro > p:not(.lead) {
+  max-width: 30rem;
+  font-weight: 600;
+}
+
+.achievements__milestones {
+  display: grid;
+  margin-top: clamp(4rem, 7vw, 7rem);
+  border-top: 2px solid var(--charcoal);
+  border-bottom: 2px solid var(--charcoal);
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.achievement {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 3rem);
+}
+
+.achievement + .achievement {
+  border-left: 1px solid rgba(26, 26, 26, 0.35);
+}
+
+.achievement__year {
+  margin-bottom: 2rem;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.achievement__value {
+  color: var(--tea);
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 7.5vw, 8rem);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 0.85;
+}
+
+.achievement h3 {
+  min-height: 3.5em;
+  margin-top: 1.75rem;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.4rem, 2vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.achievement p {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.achievement .source-link {
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .achievements__header {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .achievement {
+    padding: 1.5rem;
+  }
+
+  .achievement__value {
+    font-size: 5rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .achievements__header {
+    display: block;
+  }
+
+  .achievements__intro {
+    margin-top: 2rem;
+  }
+
+  .achievements__milestones {
+    display: block;
+  }
+
+  .achievement + .achievement {
+    border-top: 1px solid rgba(26, 26, 26, 0.35);
+    border-left: 0;
+  }
+
+  .achievement h3 {
+    min-height: 0;
+  }
+
+  .achievement__value {
+    font-size: 5.5rem;
+  }
+}

@@ -1,0 +1,237 @@
+.facilities {
+  background: var(--ivory);
+}
+
+.facilities__layout {
+  display: grid;
+  align-items: stretch;
+  gap: clamp(3rem, 7vw, 8rem);
+  grid-template-columns: 0.85fr 1.15fr;
+}
+
+.facilities__copy {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.facilities__copy .section-kicker {
+  margin-bottom: 1.5rem;
+  color: var(--tea);
+}
+
+.facilities__copy .editorial-title em {
+  color: var(--tea);
+}
+
+.facilities__copy .lead {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--tea);
+  font-weight: 600;
+}
+
+.facilities__copy > p:not(.lead) {
+  margin-bottom: 1.25rem;
+}
+
+.facilities__copy .source-link {
+  color: var(--tea);
+}
+
+.facilities__facts {
+  width: 100%;
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+.facilities__facts > div {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.facilities__facts dt {
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.facilities__facts dd {
+  color: var(--tea);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  text-align: right;
+}
+
+.facilities__contact {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  color: var(--tea);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.facilities__contact svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 220ms ease;
+}
+
+.facilities__contact:hover svg {
+  transform: translateX(4px);
+}
+
+.facilities__visual {
+  display: flex;
+  min-height: 42rem;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  background: var(--tea);
+  color: var(--ivory);
+}
+
+.facilities__visual-top,
+.facilities__visual-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.facilities__visual-top {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--lime);
+}
+
+.facilities__visual-bottom {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.facilities__visual-bottom strong {
+  color: var(--lime);
+}
+
+.facilities__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding-block: 1rem;
+}
+
+.facilities__number strong {
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-size: clamp(9rem, 17vw, 18rem);
+  font-weight: 600;
+  letter-spacing: -0.085em;
+  line-height: 0.72;
+}
+
+.facilities__number span {
+  margin-top: 1.25rem;
+  font-family: var(--font-editorial);
+  font-size: var(--text-xl);
+  font-style: italic;
+}
+
+.facilities__grid {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.facilities__grid > span {
+  border: 1px solid rgba(253, 251, 247, 0.4);
+  aspect-ratio: 1;
+}
+
+.facilities__grid > span:nth-child(3n) {
+  border-color: var(--lime);
+  background: var(--lime);
+}
+
+.facilities__investment {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: clamp(4rem, 6vw, 6rem);
+  padding-top: 2rem;
+  border-top: 2px solid var(--charcoal);
+}
+
+.facilities__investment p {
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 4vw, 4.5rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.facilities__investment strong {
+  color: var(--tea);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.facilities__investment > span {
+  max-width: 24rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .facilities__layout {
+    gap: 3rem;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .facilities__visual {
+    min-height: 38rem;
+  }
+
+  .facilities__investment {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 700px) {
+  .facilities__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .facilities__visual {
+    min-height: 32rem;
+  }
+
+  .facilities__number strong {
+    font-size: 9rem;
+  }
+
+  .facilities__grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .facilities__grid > span:nth-child(n + 17) {
+    display: none;
+  }
+
+  .facilities__investment p {
+    font-size: 2.2rem;
+  }
+}

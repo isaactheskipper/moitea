@@ -1,0 +1,173 @@
+/* ==========================================================================
+   ACHIEVEMENTS — EDITORIAL TIMELINE
+   ========================================================================== */
+
+.achievements {
+  position: relative;
+  padding: var(--space-24) 0;
+  background-color: var(--color-charcoal);
+  overflow: hidden;
+  color: var(--color-white);
+}
+
+.achievements__shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.2;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.achievements__shape--tea {
+  width: 600px;
+  height: 600px;
+  background: var(--color-tea-deep);
+  top: -100px;
+  left: -100px;
+}
+
+.achievements__shape--lime {
+  width: 500px;
+  height: 500px;
+  background: var(--color-lime);
+  bottom: -100px;
+  right: -100px;
+}
+
+.achievements__kicker {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+  margin-bottom: var(--space-4);
+}
+
+.achievements__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-white);
+  margin-bottom: var(--space-6);
+}
+
+.achievements__subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 620px;
+  margin: 0 auto var(--space-12);
+}
+
+/* Timeline */
+.achievements__timeline {
+  position: relative;
+  padding-left: 60px;
+}
+
+.achievements__timeline::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-tea-deep) 0%,
+    var(--color-lime) 50%,
+    var(--color-orange) 100%
+  );
+}
+
+.achievements__milestone {
+  position: relative;
+  margin-bottom: var(--space-16);
+}
+
+.achievements__milestone-card {
+  position: relative;
+  padding: var(--space-8);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3px solid var(--color-tea-deep);
+  transition: all var(--transition-base);
+}
+
+.achievements__milestone-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--color-lime);
+  transform: translateX(8px);
+}
+
+.achievements__year {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  color: var(--color-orange);
+  margin-bottom: var(--space-2);
+}
+
+.achievements__milestone-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  color: var(--color-white);
+  margin-bottom: var(--space-3);
+  line-height: 1.2;
+}
+
+.achievements__stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.achievements__stat-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-3xl);
+  color: var(--color-white);
+  line-height: 1;
+}
+
+.achievements__stat-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+}
+
+.achievements__milestone-desc {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .achievements__timeline {
+    padding-left: 40px;
+  }
+
+  .achievements__timeline::before {
+    left: 14px;
+  }
+
+  .achievements__milestone-card {
+    padding: var(--space-6);
+  }
+
+  .achievements__stat-value {
+    font-size: var(--text-2xl);
+  }
+}

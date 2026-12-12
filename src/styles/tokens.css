@@ -1,0 +1,82 @@
+:root {
+  /* Brand palette — fixed by the school brief */
+  --tea: #1b5e20;
+  --tea-deep: #123f16;
+  --tea-bright: #2e7d32;
+  --lime: #7cb342;
+  --lime-soft: #a9ce7b;
+  --ivory: #fdfbf7;
+  --ivory-deep: #f5efe4;
+  /* Warm editorial background tones — used by the hero field treatment. */
+  --pale-sage: #edf2e7;
+  --soft-lime: #e8f0d9;
+  --muted-orange: #fff0dc;
+  --charcoal: #1a1a1a;
+  --orange: #ff8a00;
+  --orange-deep: #e07700;
+  --white: #ffffff;
+
+  /* Typography — Moi Tea Girls refined pairing */
+  --font-editorial: 'Cormorant Garamond', 'Iowan Old Style', 'Times New Roman', Georgia, serif;
+  --font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-sans);
+
+  /* Type scale */
+  --text-xs: 0.78rem;
+  --text-sm: 0.9rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.15rem, 1.15vw, 1.3rem);
+  --text-xl: clamp(1.4rem, 1.8vw, 1.75rem);
+  --text-h3: clamp(1.65rem, 2.3vw, 2.5rem);
+  --text-h2: clamp(2.75rem, 5vw, 5.5rem);
+  --text-h1: clamp(3.25rem, 6.4vw, 7.25rem);
+  --text-hero: clamp(5.5rem, 13.5vw, 13rem);
+
+  /* Space and layout */
+  --page-pad: clamp(1.25rem, 4.2vw, 5rem);
+  --section-space: clamp(6rem, 9vw, 10rem);
+  --content-max: 96rem;
+  --header-height: 5.5rem;
+
+  /* Structure — consistent radius system */
+  --radius-xs: 8px;     /* small controls and inputs */
+  --radius-sm: 12px;    /* buttons and navigation CTAs */
+  --radius-md: 20px;    /* standard image containers and content panels */
+  --radius-lg: 28px;    /* large hero images and prominent feature panels */
+  --radius-pill: 999px;
+
+  --border-dark: rgba(26, 26, 26, 0.16);
+  --border-dark-strong: rgba(26, 26, 26, 0.34);
+  --border-light: rgba(253, 251, 247, 0.2);
+  --border-light-strong: rgba(253, 251, 247, 0.38);
+  --ink-muted: rgba(26, 26, 26, 0.66);
+  --ink-faint: rgba(26, 26, 26, 0.5);
+  --ivory-muted: rgba(253, 251, 247, 0.7);
+  --ivory-faint: rgba(253, 251, 247, 0.5);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.06), 0 8px 24px rgba(26, 26, 26, 0.04);
+  --shadow-md: 0 2px 4px rgba(26, 26, 26, 0.05), 0 20px 50px rgba(26, 26, 26, 0.08);
+
+  /* Layers */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-hero-copy: 20;
+  --z-hero-portrait: 30;
+  --z-header: 100;
+  --z-menu: 110;
+  --z-skip: 1000;
+}
+
+@media (max-width: 780px) {
+  :root {
+    --section-space: 5.25rem;
+    --header-height: 4.5rem;
+  }
+}

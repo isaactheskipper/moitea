@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.research/
+.venv/
+.playwright-browsers/
+playwright-report/
+test-results/
+screenshots/
+*.local
+*.log
+*.tmp
+.DS_Store
+tmp-*.spec.ts
+tmp-*.mjs

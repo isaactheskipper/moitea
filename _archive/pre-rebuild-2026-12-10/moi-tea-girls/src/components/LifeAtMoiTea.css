@@ -1,0 +1,178 @@
+/* ==========================================================================
+   LIFE AT MOI TEA — ASYMMETRIC GALLERY
+   ========================================================================== */
+
+.life {
+  position: relative;
+  padding: var(--space-24) 0;
+  background-color: var(--color-charcoal);
+  overflow: hidden;
+  color: var(--color-white);
+}
+
+.life__shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.2;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.life__shape--tea {
+  width: 600px;
+  height: 600px;
+  background: var(--color-tea-deep);
+  top: -100px;
+  right: -100px;
+}
+
+.life__shape--lime {
+  width: 500px;
+  height: 500px;
+  background: var(--color-lime);
+  bottom: -100px;
+  left: -100px;
+}
+
+.life__kicker {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+  margin-bottom: var(--space-4);
+}
+
+.life__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-white);
+  margin-bottom: var(--space-6);
+}
+
+.life__subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 620px;
+  margin: 0 auto var(--space-12);
+}
+
+/* Asymmetric gallery */
+.life__gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 420px);
+  gap: var(--space-6);
+}
+
+.life__item--wide {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.life__card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all var(--transition-base);
+}
+
+.life__card:hover {
+  border-color: var(--color-lime);
+  transform: translateY(-4px);
+}
+
+.life__image-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.life__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--transition-slow);
+}
+
+.life__card:hover .life__image {
+  transform: scale(1.05);
+}
+
+.life__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.6) 0%,
+    transparent 30%
+  );
+}
+
+.life__content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-6);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.7) 0%,
+    transparent 100%
+  );
+}
+
+.life__label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.life__caption {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  color: var(--color-white);
+  line-height: 1.2;
+  margin-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .life__gallery {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 340px);
+  }
+
+  .life__item--wide {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .life__gallery {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(8, 300px);
+  }
+
+  .life__item--wide {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}

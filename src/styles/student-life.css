@@ -1,0 +1,142 @@
+.student-life {
+  background: var(--charcoal);
+  color: var(--ivory);
+}
+
+.student-life__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-bottom: clamp(3rem, 5vw, 5rem);
+}
+
+.student-life__header .section-kicker {
+  margin-bottom: 1.5rem;
+  color: var(--lime);
+}
+
+.student-life__header .section-title {
+  color: var(--lime);
+}
+
+.student-life__statement p {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.5rem, 2.5vw, 2.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.student-life__statement em {
+  color: var(--lime);
+}
+
+.student-life__mosaic {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1.35fr 0.85fr;
+}
+
+.student-life__image {
+  overflow: hidden;
+}
+
+.student-life__image .smart-image {
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+
+.student-life__image:hover .smart-image__img {
+  transform: scale(1.025);
+}
+
+.student-life__image--main {
+  min-height: 44rem;
+  grid-row: span 2;
+}
+
+.student-life__image--corridor,
+.student-life__image--friends {
+  min-height: 20rem;
+}
+
+.student-life__image--friends .smart-image__img {
+  object-position: 50% 40%;
+}
+
+.student-life__note {
+  display: flex;
+  min-height: 24rem;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 4vw, 4rem);
+  background: var(--orange);
+  color: var(--charcoal);
+  grid-column: 1 / -1;
+}
+
+.student-life__note > span {
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.student-life__note-title {
+  max-width: 64rem;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.2rem, 4.5vw, 5rem);
+  font-style: italic;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.student-life__note > p:not(.student-life__note-title) {
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.student-life__note .student-life__note-title {
+  max-width: 66rem;
+  font-size: clamp(2.15rem, 4.4vw, 4.6rem);
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .student-life__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .student-life__image--main {
+    min-height: 36rem;
+  }
+
+  .student-life__image--corridor,
+  .student-life__image--friends {
+    min-height: 16rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .student-life__mosaic {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .student-life__image--main,
+  .student-life__image--corridor,
+  .student-life__image--friends {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .student-life__image .smart-image {
+    aspect-ratio: 4 / 3 !important;
+  }
+
+  .student-life__note {
+    min-height: 25rem;
+    order: 4;
+  }
+}

@@ -1,0 +1,173 @@
+/* ==========================================================================
+   BEYOND CLASSROOM — EDITORIAL
+   ========================================================================== */
+
+.beyond {
+  position: relative;
+  padding: var(--space-24) 0;
+  background-color: var(--color-ivory);
+  overflow: hidden;
+}
+
+.beyond__shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.2;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.beyond__shape--tea {
+  width: 600px;
+  height: 600px;
+  background: var(--color-tea-deep);
+  top: -100px;
+  left: -100px;
+}
+
+.beyond__shape--orange {
+  width: 500px;
+  height: 500px;
+  background: var(--color-orange);
+  bottom: -50px;
+  right: -50px;
+}
+
+.beyond__kicker {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-tea-deep);
+  margin-bottom: var(--space-4);
+}
+
+.beyond__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-6);
+}
+
+.beyond__subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+  color: var(--color-charcoal);
+  max-width: 620px;
+  margin-bottom: var(--space-12);
+  opacity: 0.8;
+}
+
+/* Grid — varied image compositions */
+.beyond__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-8);
+}
+
+.beyond__item {
+  position: relative;
+}
+
+.beyond__card {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+  transition: all var(--transition-base);
+}
+
+.beyond__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.1);
+  border-color: var(--color-tea-deep);
+}
+
+.beyond__image-wrap {
+  position: relative;
+  width: 100%;
+  height: 60%;
+  overflow: hidden;
+}
+
+.beyond__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--transition-slow);
+}
+
+.beyond__card:hover .beyond__image {
+  transform: scale(1.05);
+}
+
+.beyond__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.5) 0%,
+    transparent 40%
+  );
+}
+
+.beyond__content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-6);
+  background: linear-gradient(
+    to top,
+    var(--color-ivory) 0%,
+    transparent 100%
+  );
+}
+
+.beyond__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-2);
+  line-height: 1.2;
+}
+
+.beyond__desc {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-gray-600);
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .beyond__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .beyond__card {
+    height: 360px;
+  }
+}
+
+@media (max-width: 767px) {
+  .beyond__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .beyond__card {
+    height: 320px;
+  }
+}

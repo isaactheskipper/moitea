@@ -1,0 +1,134 @@
+/* ——— Gooey CTA button ———
+   Liquid hover effect built with an SVG filter (feGaussianBlur +
+   feColorMatrix). No Tailwind; uses the project's token variables and
+   existing colour palette. Respects prefers-reduced-motion. */
+
+.gooey-wrap {
+  position: relative;
+  display: inline-block;
+  /* Apply the liquid filter to everything inside so the blob and button
+     visually merge when they overlap on hover. */
+  filter: url(#gooey-moi-tea);
+}
+
+.gooey-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.5rem;
+  padding: 0.55rem 0.55rem 0.55rem 1.4rem;
+  gap: 1.1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 2;
+  transition:
+    color 300ms var(--ease-editorial),
+    transform 220ms var(--ease-editorial);
+}
+
+.gooey-button__blob {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-sm);
+  /* The blob shifts on hover; the SVG filter makes it merge with the button. */
+  transition: transform 500ms var(--ease-smooth);
+  z-index: 1;
+}
+
+.gooey-button__label {
+  position: relative;
+  z-index: 3;
+}
+
+.gooey-button__icon {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-left: 1px solid rgba(253, 251, 247, 0.24);
+  border-radius: 1px;
+  transition: transform 240ms var(--ease-editorial);
+}
+
+.gooey-button__icon svg {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 1.7;
+}
+
+.gooey-button:hover .gooey-button__icon {
+  transform: translateX(3px);
+}
+
+.gooey-button:hover {
+  transform: translateY(-1px);
+}
+
+.gooey-button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* --- Variant colours --- */
+
+.gooey-button--green {
+  color: var(--ivory);
+}
+
+.gooey-button--green .gooey-button__blob {
+  background: var(--tea);
+}
+
+.gooey-button--green .gooey-button__icon {
+  border-left-color: rgba(253, 251, 247, 0.24);
+  color: var(--lime);
+}
+
+.gooey-button--green:hover .gooey-button__blob {
+  transform: translateX(22%);
+}
+
+.gooey-button--lime {
+  color: var(--charcoal);
+}
+
+.gooey-button--lime .gooey-button__blob {
+  background: var(--lime);
+}
+
+.gooey-button--lime .gooey-button__icon {
+  border-left-color: rgba(26, 26, 26, 0.24);
+  color: var(--charcoal);
+}
+
+.gooey-button--lime:hover .gooey-button__blob {
+  transform: translateX(22%);
+}
+
+/* Reduced motion — disable the shifting blob. */
+@media (prefers-reduced-motion: reduce) {
+  .gooey-button__blob {
+    transition: none;
+  }
+  .gooey-button:hover .gooey-button__blob {
+    transform: none;
+  }
+  .gooey-button {
+    transition: none;
+  }
+}

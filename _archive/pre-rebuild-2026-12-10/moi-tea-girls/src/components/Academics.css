@@ -1,0 +1,196 @@
+/* ==========================================================================
+   ACADEMICS — EDITORIAL
+   ========================================================================== */
+
+.academics {
+  position: relative;
+  padding: var(--space-24) 0;
+  background-color: var(--color-charcoal);
+  overflow: hidden;
+  color: var(--color-white);
+}
+
+.academics__shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.2;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.academics__shape--tea {
+  width: 600px;
+  height: 600px;
+  background: var(--color-tea-deep);
+  top: -150px;
+  left: -150px;
+}
+
+.academics__shape--lime {
+  width: 500px;
+  height: 500px;
+  background: var(--color-lime);
+  bottom: -100px;
+  right: -100px;
+}
+
+.academics .container {
+  position: relative;
+  z-index: 10;
+}
+
+.academics__kicker {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+  margin-bottom: var(--space-4);
+}
+
+.academics__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-white);
+  margin-bottom: var(--space-6);
+}
+
+.academics__subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* Pathways */
+.academics__pathways {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  margin-bottom: var(--space-20);
+}
+
+.academics__pathway-card {
+  position: relative;
+  padding: var(--space-10) var(--space-8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  transition: all var(--transition-base);
+}
+
+.academics__pathway-card:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-4px);
+}
+
+.academics__pathway-badge {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-3xl);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+  display: inline-block;
+}
+
+.academics__pathway-badge--tea { color: var(--color-tea-deep); }
+.academics__pathway-badge--lime { color: var(--color-lime); }
+.academics__pathway-badge--orange { color: var(--color-orange); }
+
+.academics__pathway-title {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: var(--text-2xl);
+  color: var(--color-white);
+  margin-bottom: var(--space-3);
+  line-height: 1.2;
+}
+
+.academics__pathway-desc {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: var(--space-6);
+}
+
+.academics__pathway-line {
+  width: 40px;
+  height: 2px;
+  background: var(--color-lime);
+}
+
+/* Achievements */
+.academics__achievements {
+  position: relative;
+  padding: var(--space-12) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.academics__achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-8);
+  text-align: center;
+}
+
+.academics__ach-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-5xl);
+  color: var(--color-white);
+  line-height: 1;
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.academics__ach-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.academics__ach-context {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .academics__pathways {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+
+  .academics__achievement-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 767px) {
+  .academics__achievement-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .academics__ach-value {
+    font-size: var(--text-3xl);
+  }
+}

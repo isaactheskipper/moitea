@@ -1,0 +1,145 @@
+.admissions {
+  background: var(--ivory);
+}
+
+.admissions__header {
+  display: grid;
+  align-items: end;
+  gap: clamp(3rem, 7vw, 8rem);
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+.admissions__header .section-kicker {
+  margin-bottom: 1.5rem;
+  color: var(--tea);
+}
+
+.admissions__header .section-title em {
+  color: var(--tea);
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  text-transform: none;
+}
+
+.admissions__intro .lead {
+  margin-bottom: 1rem;
+  color: var(--tea);
+  font-weight: 600;
+}
+
+.admissions__intro > p:not(.lead) {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.admissions__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.admissions__steps {
+  display: grid;
+  margin-top: clamp(4rem, 7vw, 7rem);
+  border-top: 2px solid var(--charcoal);
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.admission-step {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.admission-step + .admission-step {
+  border-left: 1px solid var(--border-dark);
+}
+
+.admission-step__number {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--orange);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.admission-step h3 {
+  margin-top: 1.75rem;
+  color: var(--tea);
+  font-family: var(--font-editorial);
+  font-size: var(--text-h3);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.admission-step p {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admission-step a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  border-bottom: 1px solid currentColor;
+  color: var(--tea);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.admission-step a svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 220ms ease;
+}
+
+.admission-step a:hover svg {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 900px) {
+  .admissions__header {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admission-step {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .admissions__header {
+    display: block;
+  }
+
+  .admissions__intro {
+    margin-top: 2rem;
+  }
+
+  .admissions__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admissions__actions .button {
+    width: 100%;
+  }
+
+  .admissions__steps {
+    display: block;
+  }
+
+  .admission-step + .admission-step {
+    border-left: 0;
+  }
+}
