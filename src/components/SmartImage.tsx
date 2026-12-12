@@ -25,8 +25,14 @@ export function SmartImage({
   responsive = true,
 }: SmartImageProps) {
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
-  const smallSrc = src.replace(/\.webp$/, '-900.webp');
-  const srcSet = responsive ? `${smallSrc} 900w, ${src} ${width}w` : undefined;
+  // Resolve image paths against the Vite base URL so they work both locally
+  // and when deployed to a subpath (e.g. GitHub Pages at /moitea/).
+  const base = import.meta.env.BASE_URL;
+  const resolvePath = (path: string): string =>
+    path.startsWith('/') && base && base !== '/' ? base.slice(0, -1) + path : path;
+  const resolvedSrc = resolvePath(src);
+  const smallSrc = resolvePath(src.replace(/\.webp$/, '-900.webp'));
+  const srcSet = responsive ? `${smallSrc} 900w, ${resolvedSrc} ${width}w` : undefined;
 
   return (
     <span
@@ -36,7 +42,7 @@ export function SmartImage({
     >
       <img
         className="smart-image__img"
-        src={src}
+        src={resolvedSrc}
         srcSet={srcSet}
         sizes={sizes}
         width={width}

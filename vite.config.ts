@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react()],
+  base: '/moitea/',
   server: {
     host: '127.0.0.1',
     port: 5175,

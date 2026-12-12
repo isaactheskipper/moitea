@@ -229,6 +229,19 @@
       </div>
     </div>
     <div id="root"></div>
+    <!-- Fail-safe: if the React application fails to initialise, the loading screen
+         is still removed after 6 seconds so visitors are never trapped. -->
+    <script>
+      setTimeout(function () {
+        var screen = document.getElementById('loading-screen');
+        if (screen && !screen.classList.contains('loaded')) {
+          screen.classList.add('loaded');
+          setTimeout(function () {
+            if (screen.parentNode) screen.parentNode.removeChild(screen);
+          }, 900);
+        }
+      }, 6000);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

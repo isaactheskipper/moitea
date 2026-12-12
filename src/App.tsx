@@ -111,31 +111,41 @@ function App() {
       }, 900);
     };
 
-    const fallback = setTimeout(hideLoadingScreen, 3500);
+    // Independent failsafe: always dismiss within ~6 seconds regardless of asset state.
+    // This works even if fonts, images, or other promises never settle.
+    const failsafe = setTimeout(hideLoadingScreen, 6000);
 
-    // Wait for fonts and the critical hero image before dismissing.
-    const heroImage = document.querySelector('img[src="/images/hero-student.webp"]');
+    // Wait for critical assets where practical, but never indefinitely.
+    // Fonts: race against a 3-second cap so slow/failed fonts cannot block forever.
+    const fontsReady = Promise.race([
+      document.fonts.ready,
+      new Promise<void>((resolve) => setTimeout(resolve, 3000)),
+    ]);
+
+    // Hero image: match by partial src so it works with and without the Vite base path.
+    const heroImage = document.querySelector('img[src*="hero-student"]');
     const imageReady = heroImage
       ? new Promise<void>((resolve) => {
           if ((heroImage as HTMLImageElement).complete) {
             resolve();
             return;
           }
-          heroImage.addEventListener('load', () => resolve(), { once: true });
-          heroImage.addEventListener('error', () => resolve(), { once: true });
+          const handler = () => resolve();
+          heroImage.addEventListener('load', handler, { once: true });
+          heroImage.addEventListener('error', handler, { once: true });
         })
       : Promise.resolve();
 
-    Promise.all([document.fonts.ready, imageReady]).then(() => {
-      clearTimeout(fallback);
+    Promise.all([fontsReady, imageReady]).then(() => {
+      clearTimeout(failsafe);
       hideLoadingScreen();
     });
 
-    return () => clearTimeout(fallback);
+    return () => clearTimeout(failsafe);
   }, []);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<HomePage />} />
